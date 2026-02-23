@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Line Call Recorder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Line Call Recorder</h1>
+            <p class="status">Ready to connect</p>
+        </header>
+
+        <main>
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+
+            <div class="controls-group">
+                <div class="control-item">
+                    <label for="audioSource">Audio Input (BlackHole)</label>
+                    <select id="audioSource">
+                        <option value="" disabled selected>Select Input Device...</option>
+                    </select>
+                </div>
+
+                <div class="control-item">
+                    <label for="audioOutput">Monitor Output (Headphones)</label>
+                    <select id="audioOutput">
+                        <option value="" disabled selected>Select Output Device...</option>
+                    </select>
+                </div>
+
+                <div class="control-item toggle-container">
+                    <span>Audio Monitor (Hear Input)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="monitorToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="recordBtn" class="btn primary" disabled>Start Recording</button>
+                <div id="recordingTime" class="hidden">00:00</div>
+            </div>
+
+            <div id="downloadArea" class="hidden">
+                <!-- Recorded files will appear here -->
+            </div>
+
+            <details class="usage-guide">
+                <summary>使い方を見る (Usage Guide)</summary>
+                <div class="guide-content">
+                    <h4>🎙️ 準備するもの</h4>
+                    <ul>
+                        <li>BlackHole 2ch</li>
+                        <li>AudioPick (Chrome拡張)</li>
+                        <li>有線イヤホン (Mac接続)</li>
+                        <li>iPhone (LINE通話用)</li>
+                    </ul>
+                    <h4>🛠️ セットアップ</h4>
+                    <ol>
+                        <li>Macのシステム設定 ＞ サウンド ＞ 出力 を「BlackHole 2ch」に変更</li>
+                        <li>このアプリのInputを「BlackHole 2ch」にして、「Audio Monitor」をONにする</li>
+                    </ol>
+                    <h4>📱 録音の流れ</h4>
+                    <ol>
+                        <li>iPhoneで通話し、AirPlay（◎に△）で音声だけ「MacBook」に飛ばす</li>
+                        <li>波形が動いたら「Start Recording」を押す</li>
+                        <li>※動画を見るときはAudioPickの出力先をイヤホンにする</li>
+                    </ol>
+                    <h4>🏁 終了時（超重要）</h4>
+                    <ul>
+                        <li>録音を停止してタブを閉じる</li>
+                        <li>iPhoneのAirPlayを「iPhone」に戻す</li>
+                        <li>Macのサウンド出力を元のスピーカーに戻す！</li>
+                    </ul>
+                </div>
+            </details>
+        </main>
+
+        <footer>
+            <p>Setup: System Output -> BlackHole | Chrome -> AudioPick (Headphones)</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
